@@ -1,0 +1,96 @@
+[
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d3" },
+    "paciente_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d1" },
+    "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d2" },
+    "fecha_hora": "2026-09-14T10:00:00Z",
+    "estado": "Reservado",
+    "motivo_consulta": "Control neumonológico",
+    "arancel": 25000
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c101" },
+    "paciente_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e1" },
+    "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e2" },
+    "fecha_hora": "2026-09-15T11:30:00Z",
+    "estado": "Confirmado",
+    "motivo_consulta": "Electrocardiograma de control",
+    "arancel": 32000
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c102" },
+    "paciente_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e2" },
+    "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d2" },
+    "fecha_hora": "2026-09-16T16:00:00Z",
+    "estado": "Reservado",
+    "motivo_consulta": "Control pediátrico",
+    "arancel": 22000
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c103" },
+    "paciente_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e3" },
+    "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e3" },
+    "fecha_hora": "2026-09-17T09:15:00Z",
+    "estado": "Cancelado",
+    "motivo_consulta": "Revisión de laboratorio",
+    "arancel": 28000,
+    "motivo_cancelacion": "Paciente reprograma por viaje"
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c104" },
+    "paciente_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e4" },
+    "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e5" },
+    "fecha_hora": "2026-09-18T14:00:00Z",
+    "estado": "Reservado",
+    "motivo_consulta": "Consulta clínica general",
+    "arancel": 24000,
+    "modalidad": "Telemedicina",
+    "enlace_consulta": "https://meet.instituto.local/turno-104"
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c105" },
+    "paciente_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e5" },
+    "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e4" },
+    "fecha_hora": "2026-09-18T17:30:00Z",
+    "estado": "Atendido",
+    "motivo_consulta": "Seguimiento kinesiológico",
+    "arancel": 26000
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c106" },
+    "paciente_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e6" },
+    "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e3" },
+    "fecha_hora": "2026-09-21T08:30:00Z",
+    "estado": "Reservado",
+    "motivo_consulta": "Control tiroideo",
+    "arancel": 28000
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c107" },
+    "paciente_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e7" },
+    "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d2" },
+    "fecha_hora": "2026-09-22T12:00:00Z",
+    "estado": "Cancelado",
+    "motivo_consulta": "Consulta respiratoria",
+    "arancel": 25000,
+    "motivo_cancelacion": "Sin disponibilidad horaria"
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c108" },
+    "paciente_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e8" },
+    "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e5" },
+    "fecha_hora": "2026-09-23T15:45:00Z",
+    "estado": "Confirmado",
+    "motivo_consulta": "Control digestivo",
+    "arancel": 24000
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c109" },
+    "paciente_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e9" },
+    "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e4" },
+    "fecha_hora": "2026-09-24T18:15:00Z",
+    "estado": "Reservado",
+    "motivo_consulta": "Evaluación postural",
+    "arancel": 26000
+  }
+]
