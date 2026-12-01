@@ -1,0 +1,229 @@
+[
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d1" },
+    "dni": "38123456",
+    "nombre": "Carlos Mendoza",
+    "fecha_nacimiento": "1994-05-12",
+    "edad_referencia": 32,
+    "obra_social": {
+      "nombre": "OSDE",
+      "plan": "210",
+      "numero_afiliado": "1-38123456-0"
+    },
+    "antecedentes": ["Asma", "Alergia a la Penicilina"],
+    "historia_clinica": [
+      {
+        "fecha": "2026-08-10T14:30:00Z",
+        "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d2" },
+        "especialidad": "Neumonología",
+        "diagnostico": "Bronquitis aguda",
+        "tratamiento": "Salbutamol spray cada 8hs",
+        "observaciones": "Control evolutivo en 7 días"
+      }
+    ]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e1" },
+    "dni": "35987654",
+    "nombre": "Mariana López",
+    "fecha_nacimiento": "1991-11-03",
+    "edad_referencia": 34,
+    "obra_social": {
+      "nombre": "Swiss Medical",
+      "plan": "SMG02",
+      "numero_afiliado": "9084721-01"
+    },
+    "antecedentes": ["Hipertensión arterial"],
+    "historia_clinica": [
+      {
+        "fecha": "2026-08-14T11:00:00Z",
+        "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e2" },
+        "especialidad": "Cardiología",
+        "diagnostico": "Presión arterial controlada",
+        "tratamiento": "Enalapril 10mg diario",
+        "signos_vitales": { "presion_arterial": "122/78", "frecuencia_cardiaca": 68 }
+      }
+    ]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e2" },
+    "dni": "44556677",
+    "nombre": "Valentín Sosa",
+    "fecha_nacimiento": "2021-03-19",
+    "edad_referencia": 5,
+    "obra_social": {
+      "nombre": "OSEP",
+      "plan": "Base",
+      "numero_afiliado": "44556677-00"
+    },
+    "antecedentes": [],
+    "datos_tutor": {
+      "nombre": "Patricia Sosa",
+      "parentesco": "Madre",
+      "telefono": "+542614998877"
+    },
+    "historia_clinica": [
+      {
+        "fecha": "2026-09-01T16:15:00Z",
+        "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d2" },
+        "especialidad": "Pediatría",
+        "diagnostico": "Faringitis viral leve",
+        "tratamiento": "Hidratación y antitérmico según fiebre"
+      }
+    ]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e3" },
+    "dni": "29441122",
+    "nombre": "Roberto Quiroga",
+    "fecha_nacimiento": "1982-07-25",
+    "edad_referencia": 44,
+    "obra_social": {
+      "nombre": "OSDE",
+      "plan": "310",
+      "numero_afiliado": "1-29441122-0"
+    },
+    "antecedentes": ["Diabetes Tipo 2", "Dislipemia"],
+    "historia_clinica": [
+      {
+        "fecha": "2026-07-20T09:30:00Z",
+        "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e3" },
+        "especialidad": "Endocrinología",
+        "diagnostico": "Control metabólico",
+        "tratamiento": "Metformina 850mg c/12hs",
+        "estudios_solicitados": ["Hemoglobina glicosilada", "Perfil lipídico"]
+      },
+      {
+        "fecha": "2026-09-05T10:00:00Z",
+        "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e3" },
+        "especialidad": "Endocrinología",
+        "diagnostico": "Evolución favorable",
+        "tratamiento": "Mantener dosis actual"
+      }
+    ]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e4" },
+    "dni": "33112233",
+    "nombre": "Laura Giménez",
+    "fecha_nacimiento": "1988-01-14",
+    "edad_referencia": 38,
+    "obra_social": {
+      "nombre": "Galeno",
+      "plan": "220",
+      "numero_afiliado": "774120-2"
+    },
+    "antecedentes": ["Migraña"],
+    "historia_clinica": []
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e5" },
+    "dni": "40223344",
+    "nombre": "Julián Pérez",
+    "fecha_nacimiento": "1997-09-08",
+    "edad_referencia": 29,
+    "obra_social": {
+      "nombre": "OSDE",
+      "plan": "210",
+      "numero_afiliado": "1-40223344-0"
+    },
+    "antecedentes": ["Esguince tobillo izquierdo"],
+    "historia_clinica": [
+      {
+        "fecha": "2026-08-29T18:00:00Z",
+        "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e4" },
+        "especialidad": "Traumatología",
+        "diagnostico": "Tendinopatía rotuliana",
+        "tratamiento": "Kinesiología 10 sesiones"
+      }
+    ]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e6" },
+    "dni": "27889900",
+    "nombre": "Silvia Navarro",
+    "fecha_nacimiento": "1978-12-02",
+    "edad_referencia": 47,
+    "obra_social": {
+      "nombre": "Swiss Medical",
+      "plan": "SMG04",
+      "numero_afiliado": "3319044-00"
+    },
+    "antecedentes": ["Hipotiroidismo"],
+    "historia_clinica": [
+      {
+        "fecha": "2026-09-02T08:45:00Z",
+        "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e3" },
+        "especialidad": "Endocrinología",
+        "diagnostico": "Ajuste de levotiroxina",
+        "tratamiento": "Levotiroxina 75mcg en ayunas"
+      }
+    ]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e7" },
+    "dni": "39665544",
+    "nombre": "Federico Ríos",
+    "fecha_nacimiento": "1995-04-30",
+    "edad_referencia": 31,
+    "obra_social": {
+      "nombre": "Particular",
+      "plan": "Sin cobertura",
+      "numero_afiliado": "N/A"
+    },
+    "antecedentes": ["Rinitis alérgica"],
+    "historia_clinica": [
+      {
+        "fecha": "2026-09-06T12:20:00Z",
+        "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d2" },
+        "especialidad": "Neumonología",
+        "diagnostico": "Cuadro alérgico estacional",
+        "tratamiento": "Antihistamínico oral"
+      }
+    ]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e8" },
+    "dni": "31778899",
+    "nombre": "Andrea Molina",
+    "fecha_nacimiento": "1985-06-17",
+    "edad_referencia": 41,
+    "obra_social": {
+      "nombre": "OSDE",
+      "plan": "410",
+      "numero_afiliado": "1-31778899-0"
+    },
+    "antecedentes": ["Gastritis crónica"],
+    "historia_clinica": [
+      {
+        "fecha": "2026-09-07T15:10:00Z",
+        "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e5" },
+        "especialidad": "Clínica Médica",
+        "diagnostico": "Reflujo gastroesofágico",
+        "tratamiento": "Omeprazol 20mg en ayunas"
+      }
+    ]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e9" },
+    "dni": "41990011",
+    "nombre": "Lucas Herrera",
+    "fecha_nacimiento": "1999-02-11",
+    "edad_referencia": 27,
+    "obra_social": {
+      "nombre": "OSEP",
+      "plan": "Base",
+      "numero_afiliado": "41990011-01"
+    },
+    "antecedentes": [],
+    "historia_clinica": [
+      {
+        "fecha": "2026-09-08T17:40:00Z",
+        "medico_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e4" },
+        "especialidad": "Traumatología",
+        "diagnostico": "Contractura cervical",
+        "tratamiento": "Calor local y relajante muscular"
+      }
+    ]
+  }
+]
