@@ -1,0 +1,87 @@
+[
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d2" },
+    "matricula": "MN-85241",
+    "nombre": "Dra. Elena Gómez",
+    "especialidades": ["Neumonología", "Pediatría"],
+    "telefono_contacto": "+542614556677",
+    "dias_atencion": ["Lunes", "Miércoles"],
+    "consultorio": "PB - Consultorio 2"
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e2" },
+    "matricula": "MN-91204",
+    "nombre": "Dr. Martín Lucero",
+    "especialidades": ["Cardiología"],
+    "telefono_contacto": "+542614551100",
+    "dias_atencion": ["Martes", "Jueves", "Viernes"],
+    "anios_experiencia": 14
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e3" },
+    "matricula": "MN-77432",
+    "nombre": "Dra. Valeria Castro",
+    "especialidades": ["Endocrinología", "Clínica Médica"],
+    "telefono_contacto": "+542614552233",
+    "dias_atencion": ["Lunes", "Jueves"]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e4" },
+    "matricula": "MN-66319",
+    "nombre": "Dr. Diego Paredes",
+    "especialidades": ["Traumatología"],
+    "telefono_contacto": "+542614553344",
+    "dias_atencion": ["Miércoles", "Viernes"],
+    "atencion_virtual": false
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0e5" },
+    "matricula": "MN-54890",
+    "nombre": "Dra. Sofía Benítez",
+    "especialidades": ["Clínica Médica"],
+    "telefono_contacto": "+542614554455",
+    "dias_atencion": ["Martes", "Jueves"],
+    "atencion_virtual": true
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0f1" },
+    "matricula": "MN-49102",
+    "nombre": "Dr. Andrés Bustos",
+    "especialidades": ["Dermatología"],
+    "telefono_contacto": "+542614555566",
+    "dias_atencion": ["Lunes", "Miércoles", "Viernes"]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0f2" },
+    "matricula": "MN-82315",
+    "nombre": "Dra. Carla Giménez",
+    "especialidades": ["Oftalmología", "Pediatría"],
+    "telefono_contacto": "+542614556688",
+    "dias_atencion": ["Martes"]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0f3" },
+    "matricula": "MN-38491",
+    "nombre": "Dr. Hernán Ríos",
+    "especialidades": ["Neurología"],
+    "telefono_contacto": "+542614557799",
+    "dias_atencion": ["Jueves", "Viernes"],
+    "anios_experiencia": 19
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0f4" },
+    "matricula": "MN-90512",
+    "nombre": "Dra. Paula Quiroga",
+    "especialidades": ["Ginecología"],
+    "telefono_contacto": "+542614558800",
+    "dias_atencion": ["Lunes", "Miércoles"]
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0f5" },
+    "matricula": "MN-71288",
+    "nombre": "Dr. Tomás Sosa",
+    "especialidades": ["Urología"],
+    "telefono_contacto": "+542614559911",
+    "dias_atencion": ["Viernes"]
+  }
+]
