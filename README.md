@@ -218,6 +218,26 @@ db.pacientes.updateOne(
   { dni: "38123456" },
   {
     $inc: { edad_referencia: 1 }
+
+## Etapa 3: Alta Disponibilidad y Transacciones ACID
+
+### 1. Arquitectura del Replica Set (`rs_instituto_este`)
+- **Entorno:** MongoDB 9.0.8 sobre Windows.
+- **Topología:** Replica Set `rs_instituto_este` compuesto por tres nodos:
+  - `127.0.0.1:27017` (Primario inicial)
+  - `127.0.0.1:27018` (Secundario)
+  - `127.0.0.1:27019` (Árbitro / Arbiter)
+- **Base de datos de dominio:** `Instituto_Medico_del_Este`.
+
+### 2. Prueba de Failover y Persistencia
+- Se realizó la prueba de alta disponibilidad deteniendo el nodo primario (`27017`), verificándose la elección y promoción del nodo `27018` a rol `PRIMARY` con participación del árbitro (`27019`).
+- Se comprobó posteriormente que `127.0.0.1:27018` mantuvo el rol de primario (`db.hello().primary`) y que la colección `prueba_failover` conservó los **83 documentos** registrados.
+
+### 3. Transacciones ACID Multi-Documento (Reserva de Turnos)
+Se diseñó una transacción multi-documento sobre `Instituto_Medico_del_Este` involucrando las colecciones `agendas` y `turnos_confirmados` mediante sesiones (`startSession()` / `startTransaction()`):
+- **Flujo de confirmación (`commitTransaction`):** Valida existencia de agenda y cupo disponible, descuenta `cuposDisponibles` en `agendas` (`$inc: -1`) e inserta el turno confirmado en `turnos_confirmados`.
+- **Flujo de reversión (`abortTransaction`):** Ante falta de cupos o error de regla de negocio, aborta la transacción para evitar cambios parciales entre colecciones.
+- **Nota técnica de ejecución:** Durante las pruebas interactivas en la consola integrada de MongoDB Compass, las operaciones dentro de la sesión transaccional presentaron cancelación de evaluación del worker (`Error: Canceled call to evaluate`), quedando el script documentado como parte del diseño transaccional de la etapa.
   }
 )
 ```
