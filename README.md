@@ -1,4 +1,4 @@
-# Instituto medocp---Base-datos-3
+# Instituto Medico---Base-datos-3
 ## 1. Definición del Dominio del Problema
 El proyecto aborda la centralización y optimización del acceso a historias clínicas y la gestión de turnos en un centro medico, sea una clinica, instituto privado u otro. En situaciones de guardia médica o consultas programadas, la velocidad de lectura del historial completo del paciente es un factor crítico.
 
