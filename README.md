@@ -80,3 +80,163 @@ La arquitectura de datos se diseñó en función de los patrones de acceso más 
   "motivo_consulta": "Control neumonológico"
 }
 ```
+
+## Pruebas de Consultas y Operaciones (MQL)
+
+### Consultas de Lectura (Paso 3)
+
+#### 1. Coincidencia exacta — Turnos en estado `Reservado`
+
+- **Problema de negocio:** Permitir a recepción o administración listar los turnos que están reservados (aún sin confirmar, atender o cancelar) para gestionar confirmaciones, recordatorios o liberar horarios.
+- **Consulta MQL:**
+
+```javascript
+db.turnos.find({ estado: "Reservado" })
+```
+
+**Evidencia de ejecución:**
+
+![Consulta 1 - Evidencia 1](./captura/consulta1.png)
+
+![Consulta 1 - Evidencia 2](./captura/consulta1.1.png)
+
+---
+
+#### 2. Operadores de comparación (`$gt` y `$in`) — Turnos activos con arancel superior a $25.000
+
+- **Problema de negocio:** Priorizar turnos activos (Reservado o Confirmado) con arancel mayor a 25000 para tareas de facturación, control de copagos o validación de autorizaciones.
+- **Consulta MQL:**
+
+```javascript
+db.turnos.find({
+  arancel: { $gt: 25000 },
+  estado: { $in: ["Reservado", "Confirmado"] }
+})
+```
+
+**Evidencia de ejecución:**
+
+![Consulta 2](./captura/consulta2.png)
+
+---
+
+#### 3. Notación de punto (dot notation) — Pacientes afiliados a OSDE
+
+- **Problema de negocio:** Identificar a todos los pacientes con cobertura en OSDE consultando directamente dentro del subdocumento obra_social para reportes por obra social o auditorías.
+- **Consulta MQL:**
+
+```javascript
+db.pacientes.find({ "obra_social.nombre": "OSDE" })
+```
+
+**Evidencia de ejecución:**
+
+![Consulta 3](./captura/consulta3.png)
+
+![Consulta 3.1](./captura/consulta3.1.png)
+
+![Consulta 3.2](./captura/consulta3.2.png)
+
+![Consulta 3.3](./captura/consulta3.3.png)
+
+---
+
+#### 4. Proyección excluyendo `_id` — Datos resumidos de pacientes de OSDE
+
+- **Problema de negocio:** Obtener únicamente dni, nombre y obra_social.plan (sin `_id` ni toda la historia clínica) para listados rápidos y menor volumen de datos transferidos.
+- **Consulta MQL:**
+
+```javascript
+db.pacientes.find(
+  { "obra_social.nombre": "OSDE" },
+  { _id: 0, dni: 1, nombre: 1, "obra_social.plan": 1 }
+)
+```
+
+**Evidencia de ejecución:**
+
+![Consulta 4](./captura/consulta4.png)
+
+![Consulta 4.1](./captura/consulta4.1.png)
+
+---
+
+#### 5. Filtrado en arreglo con `$elemMatch` — Seguimientos en Endocrinología
+
+- **Problema de negocio:** Encontrar pacientes que posean dentro de su arreglo historia_clinica un mismo registro de atención de Endocrinología cuyo diagnóstico indique control o evolución.
+- **Consulta MQL:**
+
+```javascript
+db.pacientes.find({
+  historia_clinica: {
+    $elemMatch: {
+      especialidad: "Endocrinología",
+      diagnostico: { $regex: "Control|Evolución", $options: "i" }
+    }
+  }
+})
+```
+
+**Evidencia de ejecución:**
+
+![Consulta 5](./captura/consulta5.png)
+
+![Consulta 5.1](./captura/consulta5.1.png)
+
+---
+
+### Actualizaciones Atómicas y Eliminación (Paso 4)
+
+#### 1. Actualización de campo y agregado de atributo (`$set`) — Confirmación de turno
+
+- **Problema de negocio:** Actualizar el estado de un turno a `"Confirmado"` y registrar quién lo confirmó (`confirmado_por`) sin sobrescribir el resto del documento.
+- **Operación MQL:**
+
+```javascript
+db.turnos.updateOne(
+  { _id: ObjectId("64f1a2b3c4d5e6f7a8b9c0d3") },
+  {
+    $set: {
+      estado: "Confirmado",
+      confirmado_por: "Recepción Central"
+    }
+  }
+)
+```
+
+**Evidencia de ejecución:**
+
+![Operación 1 - UpdateOne con $set](./captura/atom1.png)
+
+#### 2. Incremento atómico (`$inc`) — Actualización de contador numérico
+
+- **Problema de negocio:** Incrementar de forma atómica el campo numérico `edad_referencia` del paciente evitando condiciones de carrera y sin alterar otros campos.
+- **Operación MQL:**
+
+```javascript
+db.pacientes.updateOne(
+  { dni: "38123456" },
+  {
+    $inc: { edad_referencia: 1 }
+  }
+)
+```
+
+**Evidencia de ejecución:**
+
+![Operación 2 - UpdateOne con $inc](./captura/atom2.png)
+
+#### 3. Eliminación segura (`deleteOne`) — Borrado de turno cancelado
+
+- **Problema de negocio:** Eliminar un turno cancelado únicamente si coinciden tanto su `_id` como `estado: "Cancelado"`, previniendo el borrado accidental de turnos activos o atendidos.
+- **Operación MQL:**
+
+```javascript
+db.turnos.deleteOne({
+  _id: ObjectId("64f1a2b3c4d5e6f7a8b9c107"),
+  estado: "Cancelado"
+})
+```
+
+**Evidencia de ejecución:**
+![Operación 3 - DeleteOne](./captura/atom3.png)
