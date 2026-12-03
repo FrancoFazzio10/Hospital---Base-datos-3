@@ -1,0 +1,17 @@
+# Secretos, claves internas y credenciales locales (no subir al repositorio)
+keyfile
+*.key
+*.pem
+*secret*
+.env
+.env.*
+
+# Datos locales y logs de MongoDB
+/mongo-rs/
+/data/
+/logs/
+*.log
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

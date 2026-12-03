@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "AG-001",
+    "especialidad": "Neumonología",
+    "medico": "Dra. Elena Gómez",
+    "cupos_disponibles": 2
+  },
+  {
+    "_id": "AG-002",
+    "especialidad": "Cardiología",
+    "medico": "Dr. Martín Lucero",
+    "cupos_disponibles": 5
+  },
+  {
+    "_id": "AG-003",
+    "especialidad": "Endocrinología",
+    "medico": "Dra. Valeria Castro",
+    "cupos_disponibles": 4
+  },
+  {
+    "_id": "AG-004",
+    "especialidad": "Traumatología",
+    "medico": "Dr. Diego Paredes",
+    "cupos_disponibles": 3
+  },
+  {
+    "_id": "AG-005",
+    "especialidad": "Clínica Médica",
+    "medico": "Dra. Sofía Benítez",
+    "cupos_disponibles": 6
+  }
+]

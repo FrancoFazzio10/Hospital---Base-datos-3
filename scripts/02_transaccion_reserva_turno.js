@@ -1,26 +1,29 @@
 // ============================================================================
-// Transacción ACID multi-documento: Reserva de Turno Medico
+// Transacción ACID multi-documento: Reserva de Turno Médico
 // Base: Instituto_Medico_del_Este | Colecciones: agendas y turnos_confirmados
-// Ejecuta escenario de EXITO (commitTransaction) y FALLO PROVOCADO (abortTransaction)
-// mostrando el estado antes y despues de cada escenario.
+// Ejecutar conectado al Replica Set con el usuario de aplicación (app_turnos).
+// Ejecuta escenario de ÉXITO (commitTransaction) y FALLO PROVOCADO (abortTransaction)
+// mostrando el estado antes y después de cada escenario.
 // ============================================================================
 
 const DB_NAME = "Instituto_Medico_del_Este";
 const baseDb = db.getSiblingDB(DB_NAME);
 
 function prepararAgendaBase(agendaId = "AG-001", cuposIniciales = 2) {
+  const agenda = baseDb.agendas.findOne({ _id: agendaId });
+  if (!agenda) {
+    throw new Error(
+      "No se encontró la agenda " + agendaId +
+      ". Importá primero ./scripts/data/agendas.json con mongoimport."
+    );
+  }
+
+  // Restablece los cupos iniciales para que la demostración sea repetible
+  // utilizando solo el permiso 'update' sobre agendas.
   baseDb.agendas.updateOne(
     { _id: agendaId },
-    {
-      $set: {
-        medico: "Dra. Elena Gómez",
-        especialidad: "Neumonología",
-        cupos_disponibles: cuposIniciales
-      }
-    },
-    { upsert: true }
+    { $set: { cupos_disponibles: cuposIniciales } }
   );
-  baseDb.turnos_confirmados.deleteMany({ agendaId });
 }
 
 function reservarTurno({ agendaId, paciente, especialidad, fechaHora, simularFallo = false }) {
@@ -31,7 +34,7 @@ function reservarTurno({ agendaId, paciente, especialidad, fechaHora, simularFal
   };
 
   print("\n========================================");
-  print(simularFallo ? "ESCENARIO 2: FALLO PROVOCADO (ABORT)" : "ESCENARIO 1: Ã‰XITO (COMMIT)");
+  print(simularFallo ? "ESCENARIO 2: FALLO PROVOCADO (ABORT)" : "ESCENARIO 1: ÉXITO (COMMIT)");
   print("========================================");
   print("--- ESTADO ANTES ---");
   printjson(baseDb.agendas.findOne({ _id: agendaId }));
@@ -67,7 +70,7 @@ function reservarTurno({ agendaId, paciente, especialidad, fechaHora, simularFal
 
     // 3. Forzar error a mitad del proceso si se prueba el escenario de fallo
     if (simularFallo) {
-      throw new Error("Fallo simulado a mitad de la transacciÃ³n: validaciÃ³n de cobertura rechazada.");
+      throw new Error("Fallo simulado a mitad de la transacción: validación de cobertura rechazada.");
     }
 
     session.commitTransaction();
@@ -76,35 +79,35 @@ function reservarTurno({ agendaId, paciente, especialidad, fechaHora, simularFal
     try {
       session.abortTransaction();
     } catch (abortError) {
-      // Ignorar si la transacciÃ³n ya habí­a finalizado o no estaba activa
+      // Ignorar si la transacción ya había finalizado o no estaba activa
     }
     print("Resultado: ABORT ejecutado. Motivo:", error.message);
   } finally {
     session.endSession();
   }
 
-  print("--- ESTADO DESPUES ---");
+  print("--- ESTADO DESPUÉS ---");
   printjson(baseDb.agendas.findOne({ _id: agendaId }));
   print("Cantidad de turnos confirmados:", baseDb.turnos_confirmados.countDocuments({ agendaId }));
 }
 
-// Reinicia AG-001 a 2 cupos y limpia turnos previos de prueba para correr ambos escenarios limpio
+// Reinicia AG-001 a 2 cupos para correr ambos escenarios de forma limpia y repetible
 prepararAgendaBase("AG-001", 2);
 
-// Escenario 1: Ã‰xito (COMMIT)
+// Escenario 1: Éxito (COMMIT) -> cupos pasa de 2 a 1 y turnos_confirmados suma 1
 reservarTurno({
   agendaId: "AG-001",
-  paciente: "Paciente Ã‰xito",
-  especialidad: "Neumonologí­a",
+  paciente: "Paciente Éxito",
+  especialidad: "Neumonología",
   fechaHora: new Date("2026-12-10T10:00:00Z"),
   simularFallo: false
 });
 
-// Escenario 2: Fallo provocado (ABORT)
+// Escenario 2: Fallo provocado (ABORT) -> cupos permanece en 1 y turnos_confirmados sin cambios
 reservarTurno({
   agendaId: "AG-001",
   paciente: "Paciente Fallo",
-  especialidad: "Neumonologí­a",
+  especialidad: "Neumonología",
   fechaHora: new Date("2026-12-10T10:30:00Z"),
   simularFallo: true
 });
