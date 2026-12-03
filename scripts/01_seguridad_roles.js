@@ -1,11 +1,23 @@
-// Script de securización RBAC para la base Instituto_Medico_del_Este
-// Ejecutar conectado al nodo primario del Replica Set rs_instituto_este
+// ============================================================================
+// Script de securización RBAC para rs_instituto_este / Instituto_Medico_del_Este
+// Requiere tener habilitada la autorización en mongod.conf (security.authorization: enabled)
+// y keyFile configurado entre los nodos del Replica Set.
+// Ejecutar conectado al nodo primario del Replica Set.
+// ============================================================================
 
+const adminDb = db.getSiblingDB("admin");
 const hospDb = db.getSiblingDB("Instituto_Medico_del_Este");
 
-// Rol con principio de menor privilegio:
-// - 'agendas': solo consulta ('find') y actualización ('update') de cupos
-// - 'turnos_confirmados': solo consulta ('find') e inserción ('insert') de turnos
+// 1. Usuario administrador (reemplazar contraseña de ejemplo antes de ejecutar en tu entorno)
+adminDb.createUser({
+  user: "admin_instituto",
+  pwd: "CambiarClaveAdmin_2026!",
+  roles: [{ role: "root", db: "admin" }]
+});
+
+// 2. Rol de aplicación bajo principio de menor privilegio:
+// - agendas: solo lectura ('find') y actualización ('update') de cupos
+// - turnos_confirmados: solo lectura ('find') e inserción ('insert') de turnos
 hospDb.createRole({
   role: "rol_reserva_turnos",
   privileges: [
@@ -21,15 +33,16 @@ hospDb.createRole({
   roles: []
 });
 
-// Usuario de aplicación restringido a la base del dominio y al rol creado
+// 3. Usuario de aplicación restringido a la base del dominio
 hospDb.createUser({
   user: "app_turnos",
-  pwd: "CambiarClaveSegura_2026!",
+  pwd: "CambiarClaveApp_2026!",
   roles: [
     { role: "rol_reserva_turnos", db: "Instituto_Medico_del_Este" }
   ]
 });
 
-// Verificación de usuarios y roles configurados
+// Verificación
+adminDb.getUsers();
 hospDb.getUsers();
 hospDb.getRoles({ showPrivileges: true });

@@ -1,45 +1,41 @@
 // ============================================================================
-// PASO 1: BASE DE DATOS Y COLECCIONES DEL INSTITUTO MÉDICO
+// BASE DE DATOS Y COLECCIONES - INSTITUTO MÉDICO DEL ESTE
 // ============================================================================
 
-// Selecciona o crea la base de datos del proyecto
-use("instituto_medico_db");
+const dbProyecto = db.getSiblingDB("Instituto_Medico_del_Este");
 
-// Crea las colecciones definidas en el diseño conceptual
-db.createCollection("pacientes");
-db.createCollection("medicos");
-db.createCollection("turnos");
+// Crea las colecciones del modelo si aún no existen
+["pacientes", "medicos", "turnos"].forEach((col) => {
+  if (!dbProyecto.getCollectionNames().includes(col)) {
+    dbProyecto.createCollection(col);
+  }
+});
 
 // ============================================================================
-// PASO 3: CONSULTAS DE LECTURA CRÍTICAS (READ)
+// CONSULTAS DE LECTURA 
 // ============================================================================
 
-// 1. Filtrado básico por coincidencia exacta:
-// Busca todos los turnos cuyo estado exacto sea "Reservado"
-db.turnos.find({ estado: "Reservado" });
+// 1. Coincidencia exacta: listar turnos en estado "Reservado" para gestión de recepción.
+dbProyecto.turnos.find({ estado: "Reservado" });
 
-// 2. Operadores de comparación ($gt y $in):
-// Busca turnos con arancel mayor a 25000 y estado dentro de ["Reservado", "Confirmado"]
-db.turnos.find({
+// 2. Operadores de comparación ($gt y $in): turnos activos con arancel mayor a 25000.
+dbProyecto.turnos.find({
   arancel: { $gt: 25000 },
   estado: { $in: ["Reservado", "Confirmado"] }
 });
 
-// 3. Acceso a propiedades en objetos anidados mediante dot notation:
-// Busca pacientes afiliados a la obra social "OSDE" dentro del subdocumento obra_social
-db.pacientes.find({ "obra_social.nombre": "OSDE" });
+// 3. Notación de punto: buscar pacientes afiliados a OSDE dentro de obra_social.
+dbProyecto.pacientes.find({ "obra_social.nombre": "OSDE" });
 
-// 4. Proyección de campos específica excluyendo explícitamente _id:
-// Devuelve solo nombre, dni y plan de obra social sin incluir _id
-db.pacientes.find(
+// 4. Proyección excluyendo _id: obtener solo dni, nombre y plan de obra social.
+dbProyecto.pacientes.find(
   { "obra_social.nombre": "OSDE" },
   { _id: 0, dni: 1, nombre: 1, "obra_social.plan": 1 }
 );
 
-// 5. Filtrado de elementos dentro de un arreglo con $elemMatch:
-// Busca pacientes que tengan al menos una atención en historia_clinica de "Endocrinología"
-// o con diagnóstico específico usando $elemMatch sobre subdocumentos del arreglo
-db.pacientes.find({
+// 5. Arreglo con $elemMatch: pacientes con atención de Endocrinología cuyo diagnóstico
+// indique Control o Evolución en el mismo subdocumento de historia_clinica.
+dbProyecto.pacientes.find({
   historia_clinica: {
     $elemMatch: {
       especialidad: "Endocrinología",
@@ -49,12 +45,12 @@ db.pacientes.find({
 });
 
 // ============================================================================
-// PASO 4: ACTUALIZACIONES ATÓMICAS Y ELIMINACIÓN (UPDATE & DELETE)
+// ACTUALIZACIONES ATÓMICAS Y ELIMINACIÓN 
 // ============================================================================
 
-// 1. Modificar un campo simple y añadir una nueva propiedad con $set:
-// Cambia el estado del turno a "Confirmado" y agrega el campo "confirmado_por"
-db.turnos.updateOne(
+// 6. Actualización con $set: confirmar el turno y registrar quién lo confirmó.
+// Verificación previa: dbProyecto.turnos.find({ _id: ObjectId("64f1a2b3c4d5e6f7a8b9c0d3") })
+dbProyecto.turnos.updateOne(
   { _id: ObjectId("64f1a2b3c4d5e6f7a8b9c0d3") },
   {
     $set: {
@@ -64,18 +60,18 @@ db.turnos.updateOne(
   }
 );
 
-// 2. Actualización atómica con $inc:
-// Incrementa en 1 el contador "edad_referencia" de forma atómica
-db.pacientes.updateOne(
+// 7. Incremento atómico con $inc: sumar 1 a edad_referencia de forma segura.
+// Verificación previa: dbProyecto.pacientes.find({ dni: "38123456" }, { dni: 1, edad_referencia: 1 })
+dbProyecto.pacientes.updateOne(
   { dni: "38123456" },
   {
     $inc: { edad_referencia: 1 }
   }
 );
 
-// 3. Eliminación segura bajo criterio de filtrado estricto:
-// Elimina un turno únicamente si coincide su _id y su estado es "Cancelado"
-db.turnos.deleteOne({
+// 8. Eliminación segura con deleteOne: borrar solo si coincide _id y estado "Cancelado".
+// Verificación previa: dbProyecto.turnos.countDocuments({ _id: ObjectId("64f1a2b3c4d5e6f7a8b9c107"), estado: "Cancelado" })
+dbProyecto.turnos.deleteOne({
   _id: ObjectId("64f1a2b3c4d5e6f7a8b9c107"),
   estado: "Cancelado"
 });
